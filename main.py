@@ -301,7 +301,7 @@ def select_category():
 
 
 def run():
-    print("Generating content...")
+    print("Generating Cloud Security content...")
 
     selected_category, selected_topic, selected_tip = select_category()
 
