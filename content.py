@@ -2,6 +2,8 @@ def generate_article(topic, tip, knowledge):
     article = f"""
 === CLOUD SECURITY ARTICLE ===
 
+Cloud Security Daily
+
 Topic: {topic}
 
 Introduction:
