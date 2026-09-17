@@ -14,5 +14,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Scan repository for secrets
+        uses: gitleaks/gitleaks-action@v2
+
       - name: Run tests
         run: pytest
