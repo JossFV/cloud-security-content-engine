@@ -13,7 +13,7 @@ Why it matters:
 {knowledge["importance"]}
 
 Security Tip:
-{knowledge["security_tip"]}
+{tip}
 
 Key Takeaway:
 Understanding {topic} is an important part of securing cloud environments.
