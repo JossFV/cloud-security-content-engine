@@ -3,6 +3,7 @@ import json
 from database import save_post
 from datetime import datetime
 from content import generate_article, validate_post
+from api_client import publish_to_facebook
 
 page_name = "Cloud Security Daily"
 main_topic = "Cloud Security"
@@ -332,11 +333,19 @@ def run():
             created_at
         )
 
+        facebook_result, facebook_status = publish_to_facebook(article)
+
+        print("Facebook status:", facebook_status)
+        print("Facebook response:", facebook_result)
+
+        print("Post passed quality control.")
+
         print("Post passed quality control.")
     else:
         print("Post failed quality control.")
 
     print(article)
+    
 
 
 if __name__ == "__main__":

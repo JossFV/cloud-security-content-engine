@@ -337,4 +337,43 @@ def test_get_auth_headers_with_token(monkeypatch):
     assert result == {
         "Authorization": "Bearer TEST_TOKEN"
     }
+
+def test_post_data_success(monkeypatch):
+    from api_client import post_data
+
+    class FakeResponse:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"id": "123"}
+
+        status_code = 200
+
+    def fake_post(url, data, timeout, headers):
+        return FakeResponse()
+
+    monkeypatch.setattr("api_client.requests.post", fake_post)
+
+    data = {"message": "Test post"}
+
+    result, status = post_data(
+        "https://example.com/feed",
+        data
+    )
+
+    assert result == {"id": "123"}
+    assert status == 200
+
+def test_publish_to_facebook_without_token(monkeypatch):
+    from api_client import publish_to_facebook
+
+    monkeypatch.delenv("FACEBOOK_PAGE_ACCESS_TOKEN", raising=False)
+
+    result, status = publish_to_facebook(
+        "Test post"
+    )
+
+    assert result is None
+    assert status is None
     
