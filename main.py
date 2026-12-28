@@ -3,7 +3,8 @@ import json
 from database import save_post
 from datetime import datetime
 from content import generate_article, validate_post
-from api_client import publish_to_facebook
+from api_client import publish_to_facebook, get_facebook_page_token
+from history import load_history, save_history, select_unpublished_topic
 
 page_name = "Cloud Security Daily"
 main_topic = "Cloud Security"
@@ -300,53 +301,53 @@ def select_category():
 
     return selected_category, selected_topic, selected_tip
 
-
 def run():
     print("Generating Cloud Security content...")
 
-    selected_category, selected_topic, selected_tip = select_category()
+    history = load_history()
+    selection = select_unpublished_topic(topics, history)
 
-    print(page_name)
-    print(main_topic)
-    print(selected_category)
-    print(selected_topic)
-    print(selected_tip)
+    if selection is None:
+        raise SystemExit("No unpublished topics left.")
 
-    post_title = f"Cloud Security Tip: {selected_category}"
-    print(post_title)
+    category, topic = selection
+    post_title = f"Cloud Security Tip: {category}"
 
     article = generate_article(
-        selected_topic,
-        selected_tip,
-        knowledge_base[selected_topic]
+        topic,
+        random.choice(security_tips),
+        knowledge_base[topic]
     )
 
-    if validate_post(post_title, article):
-        created_at = datetime.now().isoformat()
+    if not validate_post(post_title, article):
+        raise SystemExit("Post failed quality control.")
 
-        save_post(
-            selected_category,
-            selected_topic,
-            post_title,
-            article,
-            "generated",
-            created_at
-        )
+    if not get_facebook_page_token():
+        raise SystemExit("Facebook token is missing.")
 
-        facebook_result, facebook_status = publish_to_facebook(article)
+    created_at = datetime.now().isoformat()
+    entry = {
+        "category": category,
+        "topic": topic,
+        "status": "pending",
+        "created_at": created_at,
+        "post_id": None
+    }
+    history.append(entry)
+    save_history(history)
 
-        print("Facebook status:", facebook_status)
-        print("Facebook response:", facebook_result)
+    result, status = publish_to_facebook(article)
 
-        print("Post passed quality control.")
+    if status == 200 and result and result.get("id"):
+        entry["status"] = "published"
+        entry["post_id"] = result["id"]
+    elif status is not None and 400 <= status < 500:
+        entry["status"] = "failed"
 
-        print("Post passed quality control.")
-    else:
-        print("Post failed quality control.")
+    save_history(history)
+    save_post(category, topic, post_title, article, entry["status"], created_at)
 
-    print(article)
-    
+    print(f"{category} / {topic}: {entry['status']} (HTTP {status})")
 
-
-if __name__ == "__main__":
-    run() 
+    if entry["status"] != "published":
+        raise SystemExit("Publication was not confirmed.")
