@@ -2,7 +2,7 @@ name: Publish Cloud Security Content
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "0 13 * * *"
   workflow_dispatch:
 
 permissions:
