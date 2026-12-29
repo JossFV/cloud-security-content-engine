@@ -1,0 +1,66 @@
+{
+    "category": "THREAT INTELLIGENCE",
+    "title": "ATTACK PATTERNS",
+    "subtitle": "Recurring techniques that help you plan defenses.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Initial",
+            "access"
+        ],
+        [
+            "Privilege",
+            "escalation"
+        ],
+        [
+            "Lateral",
+            "movement"
+        ],
+        [
+            "Data",
+            "impact"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Defense built only",
+            "around known bad IPs"
+        ],
+        "note": "Easy to evade"
+    },
+    "better": {
+        "code": [
+            "Map behavior to",
+            "MITRE ATT&CK",
+            "",
+            "Find gaps",
+            "Add detections"
+        ],
+        "note": "Defense by behavior"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Learn the stages",
+            "From access to impact."
+        ],
+        [
+            "Use MITRE ATT&CK",
+            "It has a cloud matrix."
+        ],
+        [
+            "Protect identities",
+            "A frequent entry point."
+        ],
+        [
+            "Limit movement",
+            "Segment and scope."
+        ],
+        [
+            "Rehearse",
+            "Run tabletop exercises."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Which stage can you detect?"
+}

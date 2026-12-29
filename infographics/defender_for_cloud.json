@@ -1,0 +1,68 @@
+{
+    "category": "AZURE SECURITY",
+    "title": "DEFENDER FOR CLOUD",
+    "subtitle": "Posture management and threat protection for cloud workloads.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Resources",
+            "assessed"
+        ],
+        [
+            "Score and",
+            "findings"
+        ],
+        [
+            "Risks",
+            "prioritized"
+        ],
+        [
+            "Issues",
+            "fixed"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Recommendations:",
+            "  never reviewed",
+            "",
+            "Alerts:",
+            "  no owner"
+        ],
+        "note": "Visibility without action"
+    },
+    "better": {
+        "code": [
+            "Weekly review",
+            "Owner per finding",
+            "Alerts sent to the",
+            "security team"
+        ],
+        "note": "Findings become fixes"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Cover subscriptions",
+            "Know what is monitored."
+        ],
+        [
+            "Track secure score",
+            "Watch the trend."
+        ],
+        [
+            "Fix high risk first",
+            "Exposure and identity."
+        ],
+        [
+            "Enable needed plans",
+            "Match your workloads."
+        ],
+        [
+            "Automate alerts",
+            "Send them to your tools."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  What is your top finding?"
+}

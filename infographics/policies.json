@@ -1,0 +1,72 @@
+{
+    "category": "IAM",
+    "title": "IAM POLICIES",
+    "subtitle": "JSON documents that define what is allowed or denied.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Request",
+            "made"
+        ],
+        [
+            "Policies",
+            "evaluated"
+        ],
+        [
+            "Explicit deny",
+            "wins"
+        ],
+        [
+            "Allow or",
+            "deny"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "{",
+            " \"Effect\": \"Allow\",",
+            " \"Action\": \"iam:*\",",
+            " \"Resource\": \"*\"",
+            "}"
+        ],
+        "note": "Full control of IAM"
+    },
+    "better": {
+        "code": [
+            "{",
+            " \"Effect\": \"Allow\",",
+            " \"Action\": [",
+            "   \"iam:GetRole\",",
+            "   \"iam:ListRoles\"",
+            " ],",
+            " \"Resource\": \"*\"",
+            "}"
+        ],
+        "note": "Read-only role lookup"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Start from deny",
+            "Nothing is allowed by default."
+        ],
+        [
+            "Avoid wildcard actions",
+            "List what you need."
+        ],
+        [
+            "Add conditions",
+            "Require MFA or a source."
+        ],
+        [
+            "Validate before saving",
+            "Use IAM Access Analyzer."
+        ],
+        [
+            "Version your policies",
+            "Review changes in Git."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Who reviews your policies?"
+}

@@ -1,0 +1,70 @@
+{
+    "category": "CLOUD SECURITY",
+    "title": "DATA PROTECTION",
+    "subtitle": "Know your data, then control, encrypt and back it up.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Discover",
+            "data"
+        ],
+        [
+            "Classify",
+            "it"
+        ],
+        [
+            "Protect",
+            "it"
+        ],
+        [
+            "Monitor",
+            "access"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "All data treated",
+            "the same",
+            "",
+            "Broad read access",
+            "No tested backups"
+        ],
+        "note": "Unknown risk"
+    },
+    "better": {
+        "code": [
+            "Data labeled by",
+            "sensitivity",
+            "",
+            "Limited access",
+            "Encrypted",
+            "Restores tested"
+        ],
+        "note": "Protection matches value"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Inventory data",
+            "Find where it lives."
+        ],
+        [
+            "Classify it",
+            "Public to restricted."
+        ],
+        [
+            "Limit access",
+            "Need-to-know only."
+        ],
+        [
+            "Encrypt it",
+            "At rest and in transit."
+        ],
+        [
+            "Test restores",
+            "A backup must work."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Do you know your data?"
+}

@@ -1,0 +1,71 @@
+{
+    "category": "DEVSECOPS",
+    "title": "IAC SECURITY",
+    "subtitle": "Catch insecure infrastructure before it exists.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Write",
+            "template"
+        ],
+        [
+            "Scan in the",
+            "pull request"
+        ],
+        [
+            "Review and",
+            "approve"
+        ],
+        [
+            "Deploy and",
+            "check drift"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "ingress {",
+            "  from_port   = 22",
+            "  to_port     = 22",
+            "  cidr_blocks = [",
+            "    \"0.0.0.0/0\"]",
+            "}"
+        ],
+        "note": "Open SSH in Terraform"
+    },
+    "better": {
+        "code": [
+            "ingress {",
+            "  from_port   = 443",
+            "  to_port     = 443",
+            "  cidr_blocks = [",
+            "    \"10.0.0.0/16\"]",
+            "}"
+        ],
+        "note": "HTTPS from the private network"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Scan templates",
+            "Checkov or Trivy."
+        ],
+        [
+            "Block high findings",
+            "Fail the pipeline."
+        ],
+        [
+            "Protect state files",
+            "They may hold secrets."
+        ],
+        [
+            "Review plans",
+            "See changes first."
+        ],
+        [
+            "Detect drift",
+            "Compare with reality."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Do you scan before apply?"
+}

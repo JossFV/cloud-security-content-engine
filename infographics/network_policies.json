@@ -1,0 +1,68 @@
+{
+    "category": "KUBERNETES SECURITY",
+    "title": "NETWORK POLICIES",
+    "subtitle": "Decide which pods are allowed to talk to each other.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Select",
+            "pods"
+        ],
+        [
+            "Deny by",
+            "default"
+        ],
+        [
+            "Allow needed",
+            "traffic"
+        ],
+        [
+            "Verify it",
+            "works"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "No NetworkPolicy",
+            "",
+            "By default, any pod",
+            "can reach any pod"
+        ],
+        "note": "Flat network"
+    },
+    "better": {
+        "code": [
+            "kind: NetworkPolicy",
+            "spec:",
+            "  podSelector: {}",
+            "  policyTypes:",
+            "  - Ingress"
+        ],
+        "note": "Default deny for ingress"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Check your CNI",
+            "It must enforce policies."
+        ],
+        [
+            "Start with deny",
+            "Then allow what is needed."
+        ],
+        [
+            "Control egress too",
+            "Limit outbound traffic."
+        ],
+        [
+            "Remember DNS",
+            "Allow it if you deny egress."
+        ],
+        [
+            "Test connections",
+            "Confirm the blocks."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Can any pod reach your DB?"
+}

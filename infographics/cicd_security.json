@@ -1,0 +1,67 @@
+{
+    "category": "DEVSECOPS",
+    "title": "CI/CD SECURITY",
+    "subtitle": "Your pipeline can reach production, so protect it.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Code",
+            "committed"
+        ],
+        [
+            "Automated",
+            "checks"
+        ],
+        [
+            "Build and",
+            "sign"
+        ],
+        [
+            "Controlled",
+            "deploy"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "permissions: write-all",
+            "uses: some/action@main",
+            "# long-lived cloud key"
+        ],
+        "note": "Too much trust"
+    },
+    "better": {
+        "code": [
+            "permissions:",
+            "  contents: read",
+            "uses: some/action@<sha>",
+            "# OIDC short-lived",
+            "# credentials"
+        ],
+        "note": "Limited and pinned"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Least privilege tokens",
+            "Read-only by default."
+        ],
+        [
+            "Pin actions",
+            "Use a full commit SHA."
+        ],
+        [
+            "Use OIDC",
+            "Avoid stored cloud keys."
+        ],
+        [
+            "Protect main",
+            "Require reviews."
+        ],
+        [
+            "Scan every change",
+            "Secrets and dependencies."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  What can your pipeline reach?"
+}

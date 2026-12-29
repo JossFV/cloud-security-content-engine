@@ -1,0 +1,69 @@
+{
+    "category": "THREAT INTELLIGENCE",
+    "title": "THREAT HUNTING",
+    "subtitle": "Search for attackers that alerts may have missed.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Form a",
+            "hypothesis"
+        ],
+        [
+            "Query the",
+            "data"
+        ],
+        [
+            "Analyze the",
+            "results"
+        ],
+        [
+            "Improve",
+            "detections"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Wait for an alert",
+            "",
+            "No question",
+            "No baseline"
+        ],
+        "note": "Purely reactive"
+    },
+    "better": {
+        "code": [
+            "Hypothesis:",
+            " a stolen key is",
+            " used from a new",
+            " location",
+            "Query API logs",
+            "and verify"
+        ],
+        "note": "Proactive and testable"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Start with a question",
+            "One clear hypothesis."
+        ],
+        [
+            "Know the baseline",
+            "What is normal?"
+        ],
+        [
+            "Check your data",
+            "Are logs available?"
+        ],
+        [
+            "Document the hunt",
+            "Even with no findings."
+        ],
+        [
+            "Turn it into a rule",
+            "Automate the next time."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  What would you hunt first?"
+}

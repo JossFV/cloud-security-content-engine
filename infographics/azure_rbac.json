@@ -1,0 +1,65 @@
+{
+    "category": "AZURE SECURITY",
+    "title": "AZURE RBAC",
+    "subtitle": "Who can do what, and at which scope.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Security",
+            "principal"
+        ],
+        [
+            "Role",
+            "definition"
+        ],
+        [
+            "Scope",
+            "selected"
+        ],
+        [
+            "Role",
+            "assignment"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Role: Owner",
+            "Scope: subscription",
+            "Assignee: developer"
+        ],
+        "note": "Far more than needed"
+    },
+    "better": {
+        "code": [
+            "Role: Reader",
+            "Scope: resource group",
+            "Assignee: dev group"
+        ],
+        "note": "Narrow and manageable"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Scope narrowly",
+            "Resource group over subscription."
+        ],
+        [
+            "Assign to groups",
+            "Not individual users."
+        ],
+        [
+            "Limit Owners",
+            "Keep very few."
+        ],
+        [
+            "Prefer built-in roles",
+            "Custom only if needed."
+        ],
+        [
+            "Review assignments",
+            "Remove unused ones."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Who is Owner today?"
+}

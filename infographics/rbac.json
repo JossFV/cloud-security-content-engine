@@ -1,0 +1,70 @@
+{
+    "category": "KUBERNETES SECURITY",
+    "title": "KUBERNETES RBAC",
+    "subtitle": "Control who can act on which cluster resources.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Subject",
+            "identified"
+        ],
+        [
+            "Binding",
+            "matched"
+        ],
+        [
+            "Role rules",
+            "checked"
+        ],
+        [
+            "Action",
+            "allowed"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "kind: ClusterRoleBinding",
+            "roleRef:",
+            "  name: cluster-admin",
+            "subjects:",
+            "- kind: ServiceAccount",
+            "  name: default"
+        ],
+        "note": "App gets full control"
+    },
+    "better": {
+        "code": [
+            "kind: Role",
+            "rules:",
+            "- apiGroups: [\"\"]",
+            "  resources: [\"pods\"]",
+            "  verbs: [\"get\",\"list\"]"
+        ],
+        "note": "Read pods in one namespace"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Avoid cluster-admin",
+            "Use it very rarely."
+        ],
+        [
+            "Prefer Roles",
+            "Namespace over cluster."
+        ],
+        [
+            "Avoid wildcards",
+            "Name resources and verbs."
+        ],
+        [
+            "Use dedicated accounts",
+            "One per workload."
+        ],
+        [
+            "Test access",
+            "kubectl auth can-i"
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Who is cluster-admin?"
+}

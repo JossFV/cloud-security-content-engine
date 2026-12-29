@@ -1,0 +1,66 @@
+{
+    "category": "CSPM",
+    "title": "CONFIG ASSESSMENT",
+    "subtitle": "Compare real settings with your security baseline.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Baseline",
+            "defined"
+        ],
+        [
+            "Resources",
+            "scanned"
+        ],
+        [
+            "Gaps",
+            "reported"
+        ],
+        [
+            "Settings",
+            "corrected"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Manual review",
+            "once a year"
+        ],
+        "note": "Drift goes unnoticed"
+    },
+    "better": {
+        "code": [
+            "Automated checks",
+            "continuously",
+            "",
+            "CIS Benchmarks",
+            "+ your own rules"
+        ],
+        "note": "Fast feedback"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Pick a baseline",
+            "CIS is a common start."
+        ],
+        [
+            "Scan all accounts",
+            "Include every Region."
+        ],
+        [
+            "Track drift",
+            "Spot manual changes."
+        ],
+        [
+            "Fix at the source",
+            "Update the template."
+        ],
+        [
+            "Review exceptions",
+            "Do not let them linger."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  When was your last check?"
+}

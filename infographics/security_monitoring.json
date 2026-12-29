@@ -1,0 +1,67 @@
+{
+    "category": "CLOUD SECURITY",
+    "title": "SECURITY MONITORING",
+    "subtitle": "Collect the right signals and act on what matters.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Collect",
+            "logs"
+        ],
+        [
+            "Detect",
+            "anomalies"
+        ],
+        [
+            "Alert the",
+            "owner"
+        ],
+        [
+            "Respond and",
+            "improve"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Logs: per account",
+            "Retention: default",
+            "Alerts: hundreds,",
+            "mostly ignored"
+        ],
+        "note": "Noise hides attacks"
+    },
+    "better": {
+        "code": [
+            "Logs: centralized",
+            "Retention: defined",
+            "Alerts: prioritized",
+            "with a runbook"
+        ],
+        "note": "Clear and actionable"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Centralize logs",
+            "One protected place."
+        ],
+        [
+            "Cover identity events",
+            "Sign-ins and role changes."
+        ],
+        [
+            "Alert on log tampering",
+            "Attackers may disable it."
+        ],
+        [
+            "Tune noisy rules",
+            "Fewer, better alerts."
+        ],
+        [
+            "Test detections",
+            "Simulate and verify."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Which alert do you trust?"
+}

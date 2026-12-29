@@ -1,0 +1,67 @@
+{
+    "category": "CLOUD SECURITY",
+    "title": "ENCRYPTION",
+    "subtitle": "Unreadable without the key, both stored and moving.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Plain",
+            "data"
+        ],
+        [
+            "Encrypt",
+            "with key"
+        ],
+        [
+            "Cipher",
+            "text"
+        ],
+        [
+            "Authorized",
+            "decrypt"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "http://api.example.com",
+            "",
+            "disk: unencrypted",
+            "key: in source code"
+        ],
+        "note": "Readable if intercepted"
+    },
+    "better": {
+        "code": [
+            "https:// with TLS 1.2+",
+            "",
+            "disk: AES-256",
+            "key: in a KMS"
+        ],
+        "note": "Protected in both states"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Encrypt at rest",
+            "Disks, databases, backups."
+        ],
+        [
+            "Encrypt in transit",
+            "TLS everywhere."
+        ],
+        [
+            "Manage keys centrally",
+            "Use a KMS."
+        ],
+        [
+            "Rotate keys",
+            "Limit exposure time."
+        ],
+        [
+            "Separate duties",
+            "Key admins are not users."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Is any traffic plain text?"
+}

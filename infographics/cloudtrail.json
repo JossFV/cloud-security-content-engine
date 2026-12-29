@@ -1,0 +1,69 @@
+{
+    "category": "AWS SECURITY",
+    "title": "AWS CLOUDTRAIL",
+    "subtitle": "The record of who did what, when and from where.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "API call",
+            "made"
+        ],
+        [
+            "Event",
+            "recorded"
+        ],
+        [
+            "Logs",
+            "stored"
+        ],
+        [
+            "Team",
+            "investigates"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Only Event history",
+            "",
+            "90 days of",
+            "management events",
+            "No central copy"
+        ],
+        "note": "Short retention"
+    },
+    "better": {
+        "code": [
+            "Organization trail",
+            "  all Regions",
+            "  log validation: on",
+            "  central S3 bucket",
+            "  restricted access"
+        ],
+        "note": "Durable evidence"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Create a trail",
+            "Cover all Regions."
+        ],
+        [
+            "Validate log files",
+            "Detect tampering."
+        ],
+        [
+            "Protect the bucket",
+            "Separate logging account."
+        ],
+        [
+            "Alert on changes",
+            "StopLogging, DeleteTrail."
+        ],
+        [
+            "Log data events",
+            "For sensitive resources."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Could you trace a deletion?"
+}

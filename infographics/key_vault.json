@@ -1,0 +1,67 @@
+{
+    "category": "AZURE SECURITY",
+    "title": "AZURE KEY VAULT",
+    "subtitle": "Central storage for secrets, keys and certificates.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "App uses",
+            "identity"
+        ],
+        [
+            "Vault checks",
+            "access"
+        ],
+        [
+            "Secret",
+            "returned"
+        ],
+        [
+            "Access",
+            "logged"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "# appsettings.json",
+            "\"DbPassword\":",
+            "  \"P@ssw0rd123\""
+        ],
+        "note": "Secret in the code base"
+    },
+    "better": {
+        "code": [
+            "App",
+            " -> managed identity",
+            " -> Key Vault",
+            "",
+            "No stored credential"
+        ],
+        "note": "Nothing to leak in Git"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Use managed identity",
+            "No app passwords."
+        ],
+        [
+            "Use Azure RBAC",
+            "Grant least privilege."
+        ],
+        [
+            "Enable purge protection",
+            "Avoid permanent loss."
+        ],
+        [
+            "Restrict the network",
+            "Use private endpoints."
+        ],
+        [
+            "Turn on logging",
+            "Audit secret access."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Where do your secrets live?"
+}

@@ -1,0 +1,67 @@
+{
+    "category": "AWS SECURITY",
+    "title": "S3 SECURITY",
+    "subtitle": "Keep buckets private and control every path to your data.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Block public",
+            "access"
+        ],
+        [
+            "Least privilege",
+            "policy"
+        ],
+        [
+            "Encrypt",
+            "objects"
+        ],
+        [
+            "Log and",
+            "monitor"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "\"Principal\": \"*\",",
+            "\"Action\": \"s3:GetObject\",",
+            "\"Effect\": \"Allow\""
+        ],
+        "note": "Anyone can read objects"
+    },
+    "better": {
+        "code": [
+            "BlockPublicAcls: true",
+            "IgnorePublicAcls: true",
+            "BlockPublicPolicy: true",
+            "RestrictPublicBuckets:",
+            "  true"
+        ],
+        "note": "Public access blocked"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Block Public Access",
+            "Enable it at account level."
+        ],
+        [
+            "Disable ACLs",
+            "Bucket owner enforced."
+        ],
+        [
+            "Encrypt at rest",
+            "Use SSE-KMS for sensitive data."
+        ],
+        [
+            "Require TLS",
+            "Deny insecure transport."
+        ],
+        [
+            "Enable versioning",
+            "Recover from mistakes."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Are any buckets public?"
+}

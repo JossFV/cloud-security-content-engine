@@ -1,0 +1,68 @@
+{
+    "category": "KUBERNETES SECURITY",
+    "title": "POD SECURITY",
+    "subtitle": "Limit what a compromised container can do.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Pod",
+            "submitted"
+        ],
+        [
+            "Standard",
+            "checked"
+        ],
+        [
+            "Risky settings",
+            "rejected"
+        ],
+        [
+            "Safer pod",
+            "runs"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "securityContext:",
+            "  privileged: true",
+            "  runAsUser: 0"
+        ],
+        "note": "Close to host access"
+    },
+    "better": {
+        "code": [
+            "securityContext:",
+            "  runAsNonRoot: true",
+            "  allowPrivilegeEscalation:",
+            "    false",
+            "  capabilities:",
+            "    drop: [\"ALL\"]"
+        ],
+        "note": "Much smaller blast radius"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Enforce standards",
+            "Aim for Restricted."
+        ],
+        [
+            "Run as non-root",
+            "Avoid UID 0."
+        ],
+        [
+            "No privileged pods",
+            "Except justified cases."
+        ],
+        [
+            "Read-only filesystem",
+            "Where the app allows."
+        ],
+        [
+            "Avoid host access",
+            "No hostPath or hostNetwork."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Any privileged pods?"
+}

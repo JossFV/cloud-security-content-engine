@@ -1,0 +1,68 @@
+{
+    "category": "AWS SECURITY",
+    "title": "AWS KMS",
+    "subtitle": "Create and control the keys that protect your data.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Data key",
+            "requested"
+        ],
+        [
+            "Data",
+            "encrypted"
+        ],
+        [
+            "Key stays",
+            "in KMS"
+        ],
+        [
+            "Usage",
+            "logged"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "\"Principal\": \"*\",",
+            "\"Action\": \"kms:*\",",
+            "\"Resource\": \"*\""
+        ],
+        "note": "Anyone may control the key"
+    },
+    "better": {
+        "code": [
+            "\"Principal\": {",
+            "  \"AWS\": \"arn:...:role/app\"",
+            "},",
+            "\"Action\": [",
+            "  \"kms:Decrypt\"",
+            "]"
+        ],
+        "note": "One role, one operation"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Write tight key policies",
+            "Separate admins and users."
+        ],
+        [
+            "Rotate keys",
+            "Enable automatic rotation."
+        ],
+        [
+            "Use encryption context",
+            "Bind data to its purpose."
+        ],
+        [
+            "Guard deletion",
+            "Alert on scheduled deletion."
+        ],
+        [
+            "Review usage",
+            "Check CloudTrail."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Who can decrypt your data?"
+}

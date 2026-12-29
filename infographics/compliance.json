@@ -1,0 +1,66 @@
+{
+    "category": "CSPM",
+    "title": "CLOUD COMPLIANCE",
+    "subtitle": "Show that required controls exist and keep working.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Requirement",
+            "identified"
+        ],
+        [
+            "Control",
+            "implemented"
+        ],
+        [
+            "Evidence",
+            "collected"
+        ],
+        [
+            "Audit and",
+            "improve"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Screenshots gathered",
+            "the week before",
+            "the audit"
+        ],
+        "note": "Stressful and incomplete"
+    },
+    "better": {
+        "code": [
+            "Controls mapped",
+            "Evidence automated",
+            "Owners named",
+            "Gaps tracked"
+        ],
+        "note": "Ready all year"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Know your scope",
+            "Which rules apply?"
+        ],
+        [
+            "Share responsibility",
+            "Provider and customer differ."
+        ],
+        [
+            "Map controls",
+            "One control, many rules."
+        ],
+        [
+            "Automate evidence",
+            "Keep dated records."
+        ],
+        [
+            "Go beyond the audit",
+            "Compliant is not secure."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Which standard applies to you?"
+}

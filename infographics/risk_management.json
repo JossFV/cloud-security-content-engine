@@ -1,0 +1,66 @@
+{
+    "category": "CSPM",
+    "title": "RISK MANAGEMENT",
+    "subtitle": "Focus effort where likelihood and impact are highest.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Identify",
+            "risks"
+        ],
+        [
+            "Assess and",
+            "rank"
+        ],
+        [
+            "Treat",
+            "them"
+        ],
+        [
+            "Monitor",
+            "changes"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Every issue is",
+            "\"high priority\""
+        ],
+        "note": "Nothing is prioritized"
+    },
+    "better": {
+        "code": [
+            "Risk = likelihood",
+            "       x impact",
+            "",
+            "Mitigate, transfer,",
+            "avoid or accept"
+        ],
+        "note": "Clear decisions"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "List key assets",
+            "Know what matters."
+        ],
+        [
+            "Rate likelihood",
+            "Consider exposure."
+        ],
+        [
+            "Rate impact",
+            "Data, money, service."
+        ],
+        [
+            "Name a risk owner",
+            "Who decides?"
+        ],
+        [
+            "Review regularly",
+            "Cloud changes fast."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  What is your top risk?"
+}

@@ -1,0 +1,71 @@
+{
+    "category": "IAM",
+    "title": "IAM ROLES",
+    "subtitle": "Temporary permissions that trusted identities can assume.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Trusted",
+            "identity"
+        ],
+        [
+            "Assumes",
+            "a role"
+        ],
+        [
+            "Temporary",
+            "credentials"
+        ],
+        [
+            "Scoped",
+            "access"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "App code:",
+            "  AWS_ACCESS_KEY_ID=...",
+            "  AWS_SECRET_ACCESS_KEY=...",
+            "",
+            "Long-lived keys",
+            "stored on the server"
+        ],
+        "note": "Keys can leak and persist"
+    },
+    "better": {
+        "code": [
+            "EC2 instance:",
+            "  role: app-read-only",
+            "",
+            "SDK gets temporary",
+            "credentials that",
+            "expire automatically"
+        ],
+        "note": "Nothing to hard-code"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Use roles for workloads",
+            "EC2, Lambda, containers."
+        ],
+        [
+            "Restrict the trust policy",
+            "Name who may assume it."
+        ],
+        [
+            "Scope permissions",
+            "Only what the task needs."
+        ],
+        [
+            "Keep sessions short",
+            "Limit session duration."
+        ],
+        [
+            "Audit role use",
+            "Review CloudTrail events."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Where do you still use keys?"
+}

@@ -1,0 +1,70 @@
+{
+    "category": "AWS SECURITY",
+    "title": "AWS GUARDDUTY",
+    "subtitle": "Managed threat detection for your AWS accounts.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Activity",
+            "analyzed"
+        ],
+        [
+            "Threat",
+            "detected"
+        ],
+        [
+            "Finding",
+            "created"
+        ],
+        [
+            "Team",
+            "responds"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "GuardDuty: enabled",
+            "in one Region",
+            "",
+            "Findings: nobody",
+            "is notified"
+        ],
+        "note": "Blind spots and silence"
+    },
+    "better": {
+        "code": [
+            "All accounts",
+            "and Regions",
+            "",
+            "Finding",
+            " -> EventBridge",
+            " -> alert / ticket"
+        ],
+        "note": "Coverage with action"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Enable everywhere",
+            "All accounts and Regions."
+        ],
+        [
+            "Delegate an admin",
+            "Manage it centrally."
+        ],
+        [
+            "Route findings",
+            "EventBridge to your team."
+        ],
+        [
+            "Prioritize severity",
+            "Handle high ones first."
+        ],
+        [
+            "Practice response",
+            "Write short runbooks."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Who receives your findings?"
+}

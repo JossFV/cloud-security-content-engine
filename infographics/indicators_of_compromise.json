@@ -1,0 +1,67 @@
+{
+    "category": "THREAT INTELLIGENCE",
+    "title": "INDICATORS OF COMPROMISE",
+    "subtitle": "Clues that something malicious may have happened.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Signal",
+            "observed"
+        ],
+        [
+            "Context",
+            "added"
+        ],
+        [
+            "Scope",
+            "checked"
+        ],
+        [
+            "Contain the",
+            "threat"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Alert: unknown IP",
+            "Action: block it",
+            "and close the ticket"
+        ],
+        "note": "The intruder may remain"
+    },
+    "better": {
+        "code": [
+            "Unknown IP",
+            " -> which identity?",
+            " -> what actions?",
+            " -> other accounts?",
+            " -> revoke sessions"
+        ],
+        "note": "Investigate the full story"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Watch sign-ins",
+            "Unusual places or times."
+        ],
+        [
+            "Watch new keys",
+            "Unexpected credentials."
+        ],
+        [
+            "Watch new resources",
+            "Crypto-mining clues."
+        ],
+        [
+            "Keep logs",
+            "Evidence needs retention."
+        ],
+        [
+            "Expire old indicators",
+            "IPs change often."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Which clue would you miss?"
+}

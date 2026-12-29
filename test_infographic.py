@@ -25,3 +25,12 @@ def test_rejects_text_that_does_not_fit(tmp_path):
 
     with pytest.raises(ValueError):
         render_infographic(data, tmp_path / "image.png")
+
+
+@pytest.mark.parametrize(
+    "source", sorted(SOURCE.parent.glob("*.json")), ids=lambda p: p.stem
+)
+def test_every_template_renders(source, tmp_path):
+    data = json.loads(source.read_text(encoding="utf-8"))
+
+    render_infographic(data, tmp_path / "image.png")

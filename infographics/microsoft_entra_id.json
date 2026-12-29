@@ -1,0 +1,69 @@
+{
+    "category": "AZURE SECURITY",
+    "title": "MICROSOFT ENTRA ID",
+    "subtitle": "Cloud identity and access management from Microsoft.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "User",
+            "signs in"
+        ],
+        [
+            "Signals",
+            "evaluated"
+        ],
+        [
+            "Policy",
+            "applied"
+        ],
+        [
+            "Access",
+            "decided"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Admins:",
+            "  permanent roles",
+            "  password only",
+            "",
+            "Legacy auth: allowed"
+        ],
+        "note": "Easy target"
+    },
+    "better": {
+        "code": [
+            "Admins:",
+            "  MFA required",
+            "  just-in-time roles",
+            "",
+            "Legacy auth: blocked"
+        ],
+        "note": "Stronger identity"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Require MFA",
+            "Start with administrators."
+        ],
+        [
+            "Use Conditional Access",
+            "Decide by user and risk."
+        ],
+        [
+            "Block legacy auth",
+            "It cannot enforce MFA."
+        ],
+        [
+            "Use PIM",
+            "Time-bound admin roles."
+        ],
+        [
+            "Review guests",
+            "Remove stale access."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  How many global admins?"
+}

@@ -1,0 +1,71 @@
+{
+    "category": "IAM",
+    "title": "MFA",
+    "subtitle": "A second proof of identity stops most password-only attacks.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Password",
+            "entered"
+        ],
+        [
+            "Second factor",
+            "requested"
+        ],
+        [
+            "Identity",
+            "verified"
+        ],
+        [
+            "Access",
+            "granted"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Sign-in:",
+            "  password only",
+            "",
+            "One leaked password",
+            "= account takeover"
+        ],
+        "note": "Single point of failure"
+    },
+    "better": {
+        "code": [
+            "Sign-in:",
+            "  password",
+            "  + passkey or",
+            "    security key",
+            "",
+            "Stolen password alone",
+            "is not enough"
+        ],
+        "note": "Layered and phishing-resistant"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Protect admins first",
+            "Root and privileged accounts."
+        ],
+        [
+            "Prefer phishing-resistant",
+            "Passkeys or FIDO2 keys."
+        ],
+        [
+            "Avoid SMS when possible",
+            "SIM swaps can bypass it."
+        ],
+        [
+            "Plan recovery",
+            "Register a backup method."
+        ],
+        [
+            "Watch for push fatigue",
+            "Use number matching."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Is MFA on your admins?"
+}

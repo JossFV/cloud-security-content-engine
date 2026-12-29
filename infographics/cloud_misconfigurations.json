@@ -1,0 +1,66 @@
+{
+    "category": "CLOUD SECURITY",
+    "title": "MISCONFIGURATIONS",
+    "subtitle": "Small setting mistakes can expose an entire environment.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Insecure",
+            "setting"
+        ],
+        [
+            "Resource",
+            "exposed"
+        ],
+        [
+            "Attacker",
+            "finds it"
+        ],
+        [
+            "Data at",
+            "risk"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "Inbound rule:",
+            "  port: 22",
+            "  source: 0.0.0.0/0"
+        ],
+        "note": "SSH open to the internet"
+    },
+    "better": {
+        "code": [
+            "No inbound SSH",
+            "",
+            "Use a session",
+            "manager or VPN"
+        ],
+        "note": "No public admin port"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Set secure baselines",
+            "Define what good looks like."
+        ],
+        [
+            "Use infrastructure code",
+            "Review before deploy."
+        ],
+        [
+            "Scan continuously",
+            "Detect drift early."
+        ],
+        [
+            "Block public defaults",
+            "Use organization guardrails."
+        ],
+        [
+            "Assign owners",
+            "Every resource has one."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  What is exposed right now?"
+}

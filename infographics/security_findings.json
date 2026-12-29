@@ -1,0 +1,67 @@
+{
+    "category": "CSPM",
+    "title": "SECURITY FINDINGS",
+    "subtitle": "A finding only helps when someone fixes it.",
+    "flow_title": "How it works",
+    "flow": [
+        [
+            "Issue",
+            "detected"
+        ],
+        [
+            "Severity and",
+            "context"
+        ],
+        [
+            "Owner",
+            "assigned"
+        ],
+        [
+            "Fix",
+            "verified"
+        ]
+    ],
+    "compare_title": "Compare the two approaches",
+    "risky": {
+        "code": [
+            "500 open findings",
+            "No owner",
+            "No deadline"
+        ],
+        "note": "Risk keeps growing"
+    },
+    "better": {
+        "code": [
+            "Critical + exposed",
+            " -> owner",
+            " -> due date",
+            " -> fix",
+            " -> rescan"
+        ],
+        "note": "Closed loop"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Prioritize exposure",
+            "Internet-facing first."
+        ],
+        [
+            "Assign an owner",
+            "One accountable team."
+        ],
+        [
+            "Set deadlines",
+            "By severity."
+        ],
+        [
+            "Verify the fix",
+            "Rescan afterwards."
+        ],
+        [
+            "Record exceptions",
+            "With an expiry date."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  How old is your oldest one?"
+}
