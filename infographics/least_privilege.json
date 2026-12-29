@@ -1,0 +1,72 @@
+{
+    "category": "IAM",
+    "title": "LEAST PRIVILEGE",
+    "subtitle": "Give every identity only the access its task needs.",
+    "flow_title": "Why it matters",
+    "flow": [
+        [
+            "Too many",
+            "permissions"
+        ],
+        [
+            "Unnecessary",
+            "access"
+        ],
+        [
+            "Limited",
+            "permissions"
+        ],
+        [
+            "Smaller attack",
+            "surface"
+        ]
+    ],
+    "compare_title": "Compare the IAM statements",
+    "risky": {
+        "code": [
+            "{",
+            " \"Effect\": \"Allow\",",
+            " \"Action\": \"*\",",
+            " \"Resource\": \"*\"",
+            "}"
+        ],
+        "note": "Any action, any resource"
+    },
+    "better": {
+        "code": [
+            "{",
+            " \"Effect\": \"Allow\",",
+            " \"Action\":",
+            "   \"s3:GetObject\",",
+            " \"Resource\":",
+            "   \"arn:aws:s3:::",
+            "    app-reports/*\"",
+            "}"
+        ],
+        "note": "Read one bucket's objects"
+    },
+    "checklist_title": "Your 5-step checklist",
+    "checklist": [
+        [
+            "Start with no access",
+            "Grant permissions per task."
+        ],
+        [
+            "Prefer roles",
+            "Use temporary credentials, not long-lived keys."
+        ],
+        [
+            "Scope actions and resources",
+            "Avoid wildcards (*)."
+        ],
+        [
+            "Review unused access",
+            "Check IAM last accessed data."
+        ],
+        [
+            "Validate policies",
+            "Use IAM Access Analyzer."
+        ]
+    ],
+    "call_to_action": "SAVE THIS  •  Which permission would you remove first?"
+}
