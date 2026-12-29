@@ -21,7 +21,7 @@ def test_image_is_the_default(monkeypatch, tmp_path):
 def test_video_format_publishes_reel(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(publisher, "publish_reel_to_facebook", fake_reel)
-    monkeypatch.setattr(publisher, "render_video", lambda image, out: out)
+    monkeypatch.setattr(publisher, "render_video", lambda data, image, out: out)
 
     result = publisher.publish_content("Least Privilege", "video")
 
@@ -29,7 +29,7 @@ def test_video_format_publishes_reel(monkeypatch, tmp_path):
 
 
 def test_broken_video_falls_back_to_image(monkeypatch, tmp_path):
-    def broken(image, out):
+    def broken(data, image, out):
         raise RuntimeError("no ffmpeg")
 
     monkeypatch.chdir(tmp_path)

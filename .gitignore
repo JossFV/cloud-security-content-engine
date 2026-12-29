@@ -1,2 +1,5 @@
 __pycache__/
 *.db
+models/
+post.png
+post.mp4

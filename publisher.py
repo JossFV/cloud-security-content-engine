@@ -28,8 +28,8 @@ def publish_content(topic, post_format="image"):
 
     if post_format == "video":
         try:
-            video_path = render_video(image_path, "post.mp4")
-        except (OSError, RuntimeError) as error:
+            video_path = render_video(data, image_path, "post.mp4")
+        except Exception as error:  # any voice or encoder problem
             print(f"Video failed, publishing image: {error}")
         else:
             return publish_reel_to_facebook(caption, video_path)
