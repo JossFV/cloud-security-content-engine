@@ -71,7 +71,7 @@ def voice_model():
 def speak(text):
     """Return the narration as float samples at 24 kHz."""
     samples, rate = voice_model().create(
-        text, voice="af_heart", speed=1.05, lang="en-us"
+        text, voice="am_michael", speed=1.05, lang="en-us"
     )
     if rate != RATE:
         raise RuntimeError(f"Unexpected sample rate: {rate}")
