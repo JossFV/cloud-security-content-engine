@@ -81,3 +81,30 @@ def publish_to_facebook(message):
         data,
         headers=headers
     )
+
+def publish_photo_to_facebook(caption, image_path):
+    token = get_facebook_page_token()
+
+    if not token:
+        return None, None
+
+    url = "https://graph.facebook.com/v26.0/1324344130764190/photos"
+
+    try:
+        with open(image_path, "rb") as image:
+            response = requests.post(
+                url,
+                data={"caption": caption},
+                files={"source": image},
+                headers={"Authorization": f"Bearer {token}"},
+                timeout=30
+            )
+        response.raise_for_status()
+        return response.json(), response.status_code
+
+    except requests.exceptions.HTTPError as error:
+        return None, error.response.status_code
+
+    except (requests.exceptions.ConnectionError,
+            requests.exceptions.Timeout):
+        return None, None

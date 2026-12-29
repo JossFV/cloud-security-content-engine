@@ -58,3 +58,7 @@ def test_running_main_as_script_publishes(monkeypatch, tmp_path):
     runpy.run_path(main.__file__, run_name="__main__")
 
     assert len(calls) == 1
+
+@pytest.fixture(autouse=True)
+def without_infographics(monkeypatch, tmp_path):
+    monkeypatch.setattr("publisher.INFOGRAPHICS", tmp_path / "none")
