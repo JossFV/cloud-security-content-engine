@@ -351,3 +351,6 @@ def run():
 
     if entry["status"] != "published":
         raise SystemExit("Publication was not confirmed.")
+
+if __name__ == "__main__":
+    run()

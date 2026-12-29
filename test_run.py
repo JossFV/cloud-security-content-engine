@@ -39,3 +39,22 @@ def test_unconfirmed_publication(isolated, monkeypatch, status, expected):
         main.run()
 
     assert load_history()[0]["status"] == expected
+
+def test_running_main_as_script_publishes(monkeypatch, tmp_path):
+    import runpy
+
+    calls = []
+
+    def fake_publish(message):
+        calls.append(message)
+        return {"id": "123"}, 200
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("FACEBOOK_PAGE_ACCESS_TOKEN", raising=False)
+    monkeypatch.setattr("api_client.publish_to_facebook", fake_publish)
+    monkeypatch.setattr("api_client.get_facebook_page_token", lambda: "TEST_TOKEN")
+    monkeypatch.setattr("database.save_post", lambda *args: None)
+
+    runpy.run_path(main.__file__, run_name="__main__")
+
+    assert len(calls) == 1
