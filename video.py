@@ -13,6 +13,7 @@ import numpy
 from PIL import Image, ImageDraw
 
 from infographic import font, render_infographic
+from poster import poster_script
 
 BASE = Path(__file__).parent
 MODELS = Path(os.getenv("KOKORO_DIR") or BASE / "models")
@@ -33,6 +34,10 @@ def sentence(text):
 
 def build_script(data):
     """(regions of the infographic to reveal, sentence to say) pairs."""
+    if data.get("layout"):
+        return [(regions, sentence(said.rstrip(".")))
+                for regions, said in poster_script(data)]
+
     flow = [" ".join(step) for step in data["flow"]]
     title = data["title"].title()
     steps = [
@@ -142,7 +147,7 @@ def render_video(data, image_path, output_path):
         ]
         process = subprocess.Popen(command, stdin=subprocess.PIPE)
 
-        revealed = Image.new("RGB", source.size, NAVY)
+        revealed = Image.new("RGB", source.size, source.getpixel((5, 5)))
         canvas = Image.new("RGB", (WIDTH, HEIGHT), NAVY)
         for (regions, text), frames in zip(script, lengths):
             for region in regions:

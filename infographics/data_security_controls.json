@@ -1,0 +1,70 @@
+{
+  "layout": "lanes",
+  "theme": "dark",
+  "category": "CONTROL MAP",
+  "title": "6 CLOUD SECURITY CONTROLS",
+  "subtitle": "How each control type protects your data",
+  "call_to_action": "Which control is your weakest? Comment below",
+  "rows": [
+    {
+      "icon": "database",
+      "name": "Data Protection",
+      "items": [
+        "Classify data",
+        "Encrypt at rest and in transit",
+        "Mask or tokenize",
+        "Secure storage"
+      ]
+    },
+    {
+      "icon": "user",
+      "name": "Identity and Access",
+      "items": [
+        "Phishing resistant MFA",
+        "Single sign-on",
+        "Least privilege",
+        "Access reviews"
+      ]
+    },
+    {
+      "icon": "shield",
+      "name": "Threat Detection",
+      "items": [
+        "Collect telemetry",
+        "Filter with WAF",
+        "Correlate in SIEM",
+        "Alert and contain"
+      ]
+    },
+    {
+      "icon": "cloud",
+      "name": "Configuration",
+      "items": [
+        "Scan infrastructure as code",
+        "Check cloud posture",
+        "Protect workloads",
+        "Fix drift"
+      ]
+    },
+    {
+      "icon": "bell",
+      "name": "Incident Response",
+      "items": [
+        "Monitor logs",
+        "Triage and investigate",
+        "Follow playbooks",
+        "Learn and close"
+      ]
+    },
+    {
+      "icon": "doc",
+      "name": "Governance",
+      "items": [
+        "Define policies",
+        "Map frameworks",
+        "Audit controls",
+        "Report risk"
+      ]
+    }
+  ]
+}

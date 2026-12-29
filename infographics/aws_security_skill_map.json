@@ -1,0 +1,91 @@
+{
+  "layout": "map",
+  "theme": "dark",
+  "category": "CHEAT SHEET",
+  "title": "AWS SECURITY SKILL MAP",
+  "subtitle": "Nine areas every cloud security team should know",
+  "call_to_action": "Save this roadmap and pick your next area",
+  "rows": [
+    {
+      "icon": "cloud",
+      "name": "Foundations",
+      "items": [
+        "Networking and Linux",
+        "Shared responsibility model",
+        "VPC, EC2 and S3"
+      ]
+    },
+    {
+      "icon": "network",
+      "name": "Governance",
+      "items": [
+        "AWS Organizations and OUs",
+        "Service control policies",
+        "Control Tower"
+      ]
+    },
+    {
+      "icon": "user",
+      "name": "Identity",
+      "items": [
+        "IAM roles and policies",
+        "Identity Center and MFA",
+        "Temporary credentials (STS)"
+      ]
+    },
+    {
+      "icon": "lock",
+      "name": "Data & Network",
+      "items": [
+        "KMS and Secrets Manager",
+        "Security groups and NACLs",
+        "WAF, Shield, Network Firewall"
+      ]
+    },
+    {
+      "icon": "eye",
+      "name": "Visibility",
+      "items": [
+        "CloudTrail",
+        "CloudWatch Logs",
+        "AWS Config and VPC Flow Logs"
+      ]
+    },
+    {
+      "icon": "shield",
+      "name": "Detection",
+      "items": [
+        "GuardDuty and Security Hub",
+        "Inspector and Macie",
+        "IAM Access Analyzer"
+      ]
+    },
+    {
+      "icon": "bell",
+      "name": "Response",
+      "items": [
+        "EventBridge and SNS",
+        "Lambda automation",
+        "Systems Manager"
+      ]
+    },
+    {
+      "icon": "doc",
+      "name": "Compliance",
+      "items": [
+        "AWS Artifact reports",
+        "Config rules",
+        "Security standards"
+      ]
+    },
+    {
+      "icon": "terminal",
+      "name": "Automation",
+      "items": [
+        "AWS CLI and Git",
+        "Terraform or CloudFormation",
+        "Python and Bash"
+      ]
+    }
+  ]
+}

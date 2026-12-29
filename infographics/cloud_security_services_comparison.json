@@ -1,0 +1,105 @@
+{
+  "layout": "table",
+  "theme": "dark",
+  "category": "COMPARISON",
+  "title": "AWS vs AZURE vs GCP",
+  "subtitle": "The main security service for each job",
+  "call_to_action": "Save this table. Which cloud do you use?",
+  "columns": [
+    "AWS",
+    "Azure",
+    "Google Cloud"
+  ],
+  "rows": [
+    {
+      "icon": "user",
+      "name": "Identity",
+      "items": [
+        "IAM",
+        "Entra ID",
+        "Cloud IAM"
+      ]
+    },
+    {
+      "icon": "lock",
+      "name": "Keys",
+      "items": [
+        "KMS",
+        "Key Vault",
+        "Cloud KMS"
+      ]
+    },
+    {
+      "icon": "eye",
+      "name": "Threat detection",
+      "items": [
+        "GuardDuty",
+        "Defender for Cloud",
+        "Security Command Center"
+      ]
+    },
+    {
+      "icon": "shield",
+      "name": "DDoS protection",
+      "items": [
+        "Shield",
+        "DDoS Protection",
+        "Cloud Armor"
+      ]
+    },
+    {
+      "icon": "network",
+      "name": "Network firewall",
+      "items": [
+        "Network Firewall",
+        "Azure Firewall",
+        "Cloud NGFW"
+      ]
+    },
+    {
+      "icon": "doc",
+      "name": "Governance",
+      "items": [
+        "AWS Config",
+        "Azure Policy",
+        "Organization Policy"
+      ]
+    },
+    {
+      "icon": "database",
+      "name": "Sensitive data",
+      "items": [
+        "Macie",
+        "Microsoft Purview",
+        "Sensitive Data Protection"
+      ]
+    },
+    {
+      "icon": "cloud",
+      "name": "Vulnerability scanning",
+      "items": [
+        "Inspector",
+        "Defender for Cloud",
+        "Artifact Analysis"
+      ]
+    },
+    {
+      "icon": "bell",
+      "name": "Audit logs",
+      "items": [
+        "CloudTrail",
+        "Activity Log",
+        "Cloud Audit Logs"
+      ]
+    },
+    {
+      "icon": "gear",
+      "name": "Secrets",
+      "items": [
+        "Secrets Manager",
+        "Key Vault",
+        "Secret Manager"
+      ]
+    }
+  ]
+}

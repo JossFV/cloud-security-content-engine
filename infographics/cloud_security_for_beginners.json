@@ -1,0 +1,64 @@
+{
+  "layout": "map",
+  "theme": "paper",
+  "category": "BEGINNERS",
+  "title": "CLOUD SECURITY 101",
+  "subtitle": "A practical study path for beginners",
+  "call_to_action": "Save this path and start with step one",
+  "rows": [
+    {
+      "icon": "terminal",
+      "name": "1. Basics",
+      "items": [
+        "Linux command line",
+        "Networking: IP, DNS, ports",
+        "Git"
+      ]
+    },
+    {
+      "icon": "cloud",
+      "name": "2. One cloud",
+      "items": [
+        "Pick AWS, Azure or GCP",
+        "Compute and storage",
+        "Shared responsibility"
+      ]
+    },
+    {
+      "icon": "user",
+      "name": "3. Identity",
+      "items": [
+        "Users, roles and policies",
+        "MFA everywhere",
+        "Least privilege"
+      ]
+    },
+    {
+      "icon": "lock",
+      "name": "4. Data",
+      "items": [
+        "Encryption",
+        "Secrets management",
+        "Backups"
+      ]
+    },
+    {
+      "icon": "eye",
+      "name": "5. Visibility",
+      "items": [
+        "Audit logs",
+        "Alerts",
+        "Posture checks"
+      ]
+    },
+    {
+      "icon": "gear",
+      "name": "6. Practice",
+      "items": [
+        "Build a small lab",
+        "Break it and fix it",
+        "Publish it on GitHub"
+      ]
+    }
+  ]
+}

@@ -14,6 +14,11 @@ def font(size, name="DejaVuSans-Bold"):
 
 
 def render_infographic(data, output_path):
+    if data.get("layout"):
+        from poster import render_poster
+
+        return render_poster(data, output_path)
+
     image = Image.new("RGB", (WIDTH, HEIGHT), NAVY)
     draw = ImageDraw.Draw(image)
 

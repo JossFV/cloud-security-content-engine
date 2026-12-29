@@ -1,0 +1,82 @@
+{
+  "layout": "map",
+  "theme": "dark",
+  "category": "CHEAT SHEET",
+  "title": "AZURE SECURITY MAP",
+  "subtitle": "The core areas of Azure security at a glance",
+  "call_to_action": "Save this map for your Azure studies",
+  "rows": [
+    {
+      "icon": "user",
+      "name": "Identity",
+      "items": [
+        "Microsoft Entra ID",
+        "Conditional Access and MFA",
+        "Privileged Identity Management"
+      ]
+    },
+    {
+      "icon": "network",
+      "name": "Governance",
+      "items": [
+        "Management groups",
+        "Azure Policy",
+        "Role-based access control"
+      ]
+    },
+    {
+      "icon": "lock",
+      "name": "Data",
+      "items": [
+        "Azure Key Vault",
+        "Storage encryption",
+        "Microsoft Purview"
+      ]
+    },
+    {
+      "icon": "shield",
+      "name": "Network",
+      "items": [
+        "Network security groups",
+        "Azure Firewall",
+        "DDoS Protection and WAF"
+      ]
+    },
+    {
+      "icon": "cloud",
+      "name": "Workloads",
+      "items": [
+        "Defender for Cloud",
+        "Defender for Containers",
+        "Defender for Servers"
+      ]
+    },
+    {
+      "icon": "eye",
+      "name": "Monitoring",
+      "items": [
+        "Azure Monitor",
+        "Activity logs",
+        "Log Analytics"
+      ]
+    },
+    {
+      "icon": "bell",
+      "name": "Response",
+      "items": [
+        "Microsoft Sentinel",
+        "Alerts and playbooks",
+        "Logic Apps"
+      ]
+    },
+    {
+      "icon": "terminal",
+      "name": "Automation",
+      "items": [
+        "Azure CLI",
+        "Bicep or Terraform",
+        "PowerShell"
+      ]
+    }
+  ]
+}

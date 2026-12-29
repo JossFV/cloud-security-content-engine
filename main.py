@@ -26,6 +26,14 @@ categories = [
 state_file = "category_state.json"
 
 topics = {
+    "Cheat Sheets": [
+        "AWS Security Skill Map",
+        "Cloud Security Services Comparison",
+        "Data Security Controls",
+        "Cloud Security Engineer",
+        "Azure Security Skill Map",
+        "Cloud Security For Beginners",
+    ],
     "IAM": [
         "Least Privilege",
         "Multi-Factor Authentication",
@@ -77,6 +85,30 @@ topics = {
 }
 
 knowledge_base = {
+    "AWS Security Skill Map": {
+        "description": "Nine AWS security areas, from foundations to automation.",
+        "importance": "A clear map makes cloud security easier to learn and apply."
+    },
+    "Cloud Security Services Comparison": {
+        "description": "The main security services in AWS, Azure and Google Cloud.",
+        "importance": "A clear map makes cloud security easier to learn and apply."
+    },
+    "Data Security Controls": {
+        "description": "Six types of controls that protect data in the cloud.",
+        "importance": "A clear map makes cloud security easier to learn and apply."
+    },
+    "Cloud Security Engineer": {
+        "description": "What a cloud security engineer does and why it matters.",
+        "importance": "A clear map makes cloud security easier to learn and apply."
+    },
+    "Azure Security Skill Map": {
+        "description": "The core areas of Azure security at a glance.",
+        "importance": "A clear map makes cloud security easier to learn and apply."
+    },
+    "Cloud Security For Beginners": {
+        "description": "A practical study path to start in cloud security.",
+        "importance": "A clear map makes cloud security easier to learn and apply."
+    },
     "KMS": {
         "description": "AWS Key Management Service helps organizations create and manage encryption keys.",
         "importance": "Proper key management helps protect sensitive data from unauthorized access.",

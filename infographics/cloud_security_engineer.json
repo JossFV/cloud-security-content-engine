@@ -1,0 +1,64 @@
+{
+  "layout": "map",
+  "theme": "paper",
+  "category": "CAREER",
+  "title": "CLOUD SECURITY ENGINEER",
+  "subtitle": "What the job is and why companies need it",
+  "call_to_action": "Save this if this is your goal",
+  "rows": [
+    {
+      "icon": "cloud",
+      "name": "Secure infrastructure",
+      "items": [
+        "Harden networks and accounts",
+        "Review architecture",
+        "Use infrastructure as code"
+      ]
+    },
+    {
+      "icon": "lock",
+      "name": "Protect data",
+      "items": [
+        "Encrypt sensitive data",
+        "Manage keys and secrets",
+        "Block public exposure"
+      ]
+    },
+    {
+      "icon": "user",
+      "name": "Control access",
+      "items": [
+        "Apply least privilege",
+        "Require MFA",
+        "Review permissions"
+      ]
+    },
+    {
+      "icon": "eye",
+      "name": "Monitor",
+      "items": [
+        "Centralize audit logs",
+        "Tune alerts",
+        "Hunt for threats"
+      ]
+    },
+    {
+      "icon": "bell",
+      "name": "Respond",
+      "items": [
+        "Triage incidents",
+        "Contain and recover",
+        "Improve playbooks"
+      ]
+    },
+    {
+      "icon": "gear",
+      "name": "Automate",
+      "items": [
+        "Python and Bash",
+        "Security checks in CI/CD",
+        "Automatic remediation"
+      ]
+    }
+  ]
+}
