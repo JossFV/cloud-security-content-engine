@@ -4,7 +4,7 @@ import json
 from database import save_post
 from datetime import datetime
 from content import generate_article, validate_post
-from api_client import publish_to_facebook, get_facebook_page_token
+from api_client import get_facebook_page_token
 from history import load_history, save_history, select_unpublished_topic
 from publisher import publish_content
 
@@ -345,7 +345,9 @@ def run():
     history.append(entry)
     save_history(history)
 
-    result, status = publish_content(topic, article, publish_to_facebook)
+    result, status = publish_content(
+        topic, os.getenv("POST_FORMAT") or "image"
+    )
 
     if status == 200 and result and result.get("id"):
         entry["status"] = "published"

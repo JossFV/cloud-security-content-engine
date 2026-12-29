@@ -1,34 +1,52 @@
+import main
 import publisher
-
-
-def fake_text(article):
-    return "text", 200
 
 
 def fake_photo(caption, image_path):
     return "photo", 200
 
 
-def test_topic_with_infographic_publishes_photo(monkeypatch, tmp_path):
+def fake_reel(caption, video_path):
+    return "reel", 200
+
+
+def test_image_is_the_default(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(publisher, "publish_photo_to_facebook", fake_photo)
 
-    result = publisher.publish_content("Least Privilege", "Article", fake_text)
-
-    assert result == ("photo", 200)
+    assert publisher.publish_content("Least Privilege") == ("photo", 200)
     assert (tmp_path / "post.png").exists()
 
 
-def test_topic_without_infographic_publishes_text():
-    result = publisher.publish_content("Unknown Topic", "Article", fake_text)
+def test_video_format_publishes_reel(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(publisher, "publish_reel_to_facebook", fake_reel)
+    monkeypatch.setattr(publisher, "render_video", lambda image, out: out)
 
-    assert result == ("text", 200)
+    result = publisher.publish_content("Least Privilege", "video")
+
+    assert result == ("reel", 200)
 
 
-def test_broken_template_falls_back_to_text(monkeypatch, tmp_path):
-    (tmp_path / "broken.json").write_text("{}", encoding="utf-8")
-    monkeypatch.setattr(publisher, "INFOGRAPHICS", tmp_path)
+def test_broken_video_falls_back_to_image(monkeypatch, tmp_path):
+    def broken(image, out):
+        raise RuntimeError("no ffmpeg")
 
-    result = publisher.publish_content("Broken", "Article", fake_text)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(publisher, "render_video", broken)
+    monkeypatch.setattr(publisher, "publish_photo_to_facebook", fake_photo)
 
-    assert result == ("text", 200)
+    result = publisher.publish_content("Least Privilege", "video")
+
+    assert result == ("photo", 200)
+
+
+def test_missing_template_publishes_nothing():
+    assert publisher.publish_content("Unknown Topic") == (None, 400)
+
+
+def test_every_topic_has_a_template():
+    for names in main.topics.values():
+        for name in names:
+            slug = name.lower().replace("/", "").replace(" ", "_")
+            assert (publisher.INFOGRAPHICS / f"{slug}.json").exists(), name

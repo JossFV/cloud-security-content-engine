@@ -1,0 +1,71 @@
+{
+  "category": "THREAT DETECTION",
+  "title": "THREAT DETECTION",
+  "subtitle": "Spot suspicious activity before it becomes a breach",
+  "flow_title": "How detection works",
+  "flow": [
+    [
+      "Collect",
+      "logs"
+    ],
+    [
+      "Analyze",
+      "behavior"
+    ],
+    [
+      "Alert",
+      "the team"
+    ],
+    [
+      "Respond",
+      "fast"
+    ]
+  ],
+  "compare_title": "Console logins without MFA",
+  "risky": {
+    "code": [
+      "# Logs are stored",
+      "# but nobody reads them",
+      "",
+      "alerts: none",
+      "owner: unknown",
+      "review: never"
+    ],
+    "note": "Attacks go unnoticed"
+  },
+  "better": {
+    "code": [
+      "source: CloudTrail",
+      "event: ConsoleLogin",
+      "filter: MFAUsed = No",
+      "alert: security team",
+      "owner: on-call",
+      "review: weekly"
+    ],
+    "note": "Someone acts on it"
+  },
+  "checklist_title": "Detection checklist",
+  "checklist": [
+    [
+      "Enable audit logs",
+      "All accounts and regions"
+    ],
+    [
+      "Protect the logs",
+      "Restrict who can delete them"
+    ],
+    [
+      "Alert on risky events",
+      "Root use, new keys, no MFA"
+    ],
+    [
+      "Assign an owner",
+      "Every alert has a responder"
+    ],
+    [
+      "Test detections",
+      "Simulate and verify alerts"
+    ]
+  ],
+  "call_to_action": "Save this post and review your alerts today"
+}

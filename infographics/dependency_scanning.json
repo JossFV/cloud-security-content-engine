@@ -1,0 +1,71 @@
+{
+  "category": "DEVSECOPS",
+  "title": "DEPENDENCY SCAN",
+  "subtitle": "Your app is only as safe as the code it imports",
+  "flow_title": "Scanning pipeline",
+  "flow": [
+    [
+      "List",
+      "packages"
+    ],
+    [
+      "Match",
+      "known CVEs"
+    ],
+    [
+      "Fix or",
+      "upgrade"
+    ],
+    [
+      "Verify",
+      "in CI"
+    ]
+  ],
+  "compare_title": "Python dependencies",
+  "risky": {
+    "code": [
+      "# requirements.txt",
+      "requests",
+      "pillow",
+      "",
+      "# no versions",
+      "# no scanning"
+    ],
+    "note": "Unknown versions ship"
+  },
+  "better": {
+    "code": [
+      "# pin versions, then",
+      "pip install pip-audit",
+      "pip-audit -r \\",
+      "  requirements.txt",
+      "",
+      "# run on every PR"
+    ],
+    "note": "Known flaws get caught"
+  },
+  "checklist_title": "Dependency checklist",
+  "checklist": [
+    [
+      "Keep an inventory",
+      "Direct and transitive"
+    ],
+    [
+      "Pin versions",
+      "Reproducible builds"
+    ],
+    [
+      "Scan every change",
+      "Fail on serious findings"
+    ],
+    [
+      "Automate updates",
+      "Small and frequent PRs"
+    ],
+    [
+      "Remove unused",
+      "Less code, less risk"
+    ]
+  ],
+  "call_to_action": "Save this post and scan your project today"
+}

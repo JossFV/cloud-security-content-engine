@@ -1,18 +1,17 @@
 import json
 from pathlib import Path
 
-from api_client import publish_photo_to_facebook
+from api_client import publish_photo_to_facebook, publish_reel_to_facebook
 from infographic import render_infographic
+from video import render_video
 
 INFOGRAPHICS = Path(__file__).parent / "infographics"
 
 
-def publish_content(topic, article, publish_text):
+def publish_content(topic, post_format="image"):
+    """Publish a topic as image or video. Never publishes plain text."""
     slug = topic.lower().replace("/", "").replace(" ", "_")
     source = INFOGRAPHICS / f"{slug}.json"
-
-    if not source.exists():
-        return publish_text(article)
 
     try:
         data = json.loads(source.read_text(encoding="utf-8"))
@@ -23,8 +22,16 @@ def publish_content(topic, article, publish_text):
             data["call_to_action"],
             "#CloudSecurity #CyberSecurity",
         ])
-    except (ValueError, KeyError) as error:
-        print(f"Infographic failed, publishing text: {error}")
-        return publish_text(article)
+    except (OSError, ValueError, KeyError) as error:
+        print(f"Infographic failed, nothing published: {error}")
+        return None, 400
+
+    if post_format == "video":
+        try:
+            video_path = render_video(image_path, "post.mp4")
+        except (OSError, RuntimeError) as error:
+            print(f"Video failed, publishing image: {error}")
+        else:
+            return publish_reel_to_facebook(caption, video_path)
 
     return publish_photo_to_facebook(caption, image_path)
