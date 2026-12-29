@@ -2,8 +2,7 @@ name: Publish Cloud Security Content
 
 on:
   schedule:
-    - cron: "17 13,17 * * *"  # image posts
-    - cron: "17 23 * * *"     # video (Reel)
+    - cron: "17 13,17,23 * * *"  # image and video take turns
   workflow_dispatch:
     inputs:
       topic:
@@ -13,8 +12,8 @@ on:
       format:
         description: "Post format"
         type: choice
-        options: [image, video]
-        default: image
+        options: [auto, image, video]
+        default: auto
       dry_run:
         description: "Only build a sample video, do not publish"
         type: boolean
@@ -75,7 +74,7 @@ jobs:
         env:
           FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
           FORCE_TOPIC: ${{ inputs.topic }}
-          POST_FORMAT: ${{ (inputs.format == 'video' || github.event.schedule == '17 23 * * *') && 'video' || 'image' }}
+          POST_FORMAT: ${{ inputs.format }}
         run: python main.py
 
       - name: Save publish history

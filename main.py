@@ -7,6 +7,7 @@ from content import generate_article, validate_post
 from api_client import get_facebook_page_token
 from history import load_history, save_history, select_unpublished_topic
 from publisher import publish_content
+from rotation import next_format, prefer_style
 
 page_name = "Cloud Security Daily"
 main_topic = "Cloud Security"
@@ -346,6 +347,8 @@ def run():
     }
 
     history = load_history()
+    if not wanted:
+        candidates = prefer_style(candidates, history)
     selection = select_unpublished_topic(candidates, history)
 
     if selection is None:
@@ -366,10 +369,15 @@ def run():
     if not get_facebook_page_token():
         raise SystemExit("Facebook token is missing.")
 
+    post_format = os.getenv("POST_FORMAT", "")
+    if post_format not in ("image", "video"):
+        post_format = next_format(history)
+
     created_at = datetime.now().isoformat()
     entry = {
         "category": category,
         "topic": topic,
+        "format": post_format,
         "status": "pending",
         "created_at": created_at,
         "post_id": None
@@ -377,9 +385,7 @@ def run():
     history.append(entry)
     save_history(history)
 
-    result, status = publish_content(
-        topic, os.getenv("POST_FORMAT") or "image"
-    )
+    result, status = publish_content(topic, post_format)
 
     if status == 200 and result and result.get("id"):
         entry["status"] = "published"
