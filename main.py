@@ -1,3 +1,4 @@
+import os
 import random
 import json 
 from database import save_post
@@ -305,8 +306,15 @@ def select_category():
 def run():
     print("Generating Cloud Security content...")
 
+    wanted = os.getenv("FORCE_TOPIC", "").strip().lower()
+    candidates = {
+        category: [name for name in names
+                   if not wanted or name.lower() == wanted]
+        for category, names in topics.items()
+    }
+
     history = load_history()
-    selection = select_unpublished_topic(topics, history)
+    selection = select_unpublished_topic(candidates, history)
 
     if selection is None:
         raise SystemExit("No unpublished topics left.")
