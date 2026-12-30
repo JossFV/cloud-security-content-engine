@@ -1,8 +1,8 @@
 name: Publish Cloud Security Content
 
 on:
-  schedule:
-    - cron: "17 13,17,23 * * *"  # image, video and text take turns
+  # No GitHub schedule: it ran hours late. An external scheduled task
+  # starts this workflow at 9 AM, 1 PM and 7 PM (America/Santo_Domingo).
   workflow_dispatch:
     inputs:
       topic:
