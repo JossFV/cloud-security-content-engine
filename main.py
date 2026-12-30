@@ -370,7 +370,7 @@ def run():
         raise SystemExit("Facebook token is missing.")
 
     post_format = os.getenv("POST_FORMAT", "")
-    if post_format not in ("image", "video"):
+    if post_format not in ("image", "video", "text"):
         post_format = next_format(history)
 
     created_at = datetime.now().isoformat()

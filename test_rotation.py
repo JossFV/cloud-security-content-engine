@@ -9,7 +9,8 @@ def entry(category="IAM", topic="Roles", **extra):
 def test_formats_take_turns():
     assert next_format([]) == "image"
     assert next_format([entry()]) == "video"
-    assert next_format([entry(format="video")]) == "image"
+    assert next_format([entry(format="video")]) == "text"
+    assert next_format([entry(format="text")]) == "image"
 
 
 def test_failed_posts_do_not_change_the_turn():
@@ -18,7 +19,7 @@ def test_failed_posts_do_not_change_the_turn():
     assert next_format([entry(), failed]) == "video"
 
 
-def test_every_third_post_is_a_cheat_sheet():
+def test_every_fourth_post_is_a_cheat_sheet():
     topics = {"Cheat Sheets": ["Map"], "IAM": ["Roles", "Policies"]}
     after_sheet = [entry("Cheat Sheets", "Other")]
 

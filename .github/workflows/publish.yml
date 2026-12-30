@@ -2,7 +2,7 @@ name: Publish Cloud Security Content
 
 on:
   schedule:
-    - cron: "17 13,17,23 * * *"  # image and video take turns
+    - cron: "17 13,17,23 * * *"  # image, video and text take turns
   workflow_dispatch:
     inputs:
       topic:
@@ -12,7 +12,7 @@ on:
       format:
         description: "Post format"
         type: choice
-        options: [auto, image, video]
+        options: [auto, image, video, text]
         default: auto
       dry_run:
         description: "Only build a sample video, do not publish"
