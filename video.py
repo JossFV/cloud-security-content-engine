@@ -21,7 +21,7 @@ WIDTH, HEIGHT, FPS, RATE = 1080, 1920, 30, 24000
 CARD_SIZE, CARD_AT = (972, 1215), (54, 130)
 SUBTITLE_Y = 1470  # above the area covered by the Reels interface
 NAVY = "#0B1426"
-FADE = 9  # frames
+ENTER = 14  # frames an element takes to slide in
 PAUSE = 0.3  # seconds of silence after each sentence
 MAX_SECONDS = 89
 
@@ -97,17 +97,74 @@ def subtitle_chunks(text):
     return [lines[i:i + 2] for i in range(0, len(lines), 2)]
 
 
-def with_subtitle(canvas, lines):
-    frame = canvas.copy()
+def ease(t):
+    """Ease-out with a small overshoot, so elements "land"."""
+    t = min(max(t, 0), 1) - 1
+    return 1 + t * t * (2.4 * t + 1.4)
+
+
+def background(number):
+    """Slowly rising dots connected by faint lines."""
+    frame = Image.new("RGB", (WIDTH, HEIGHT), NAVY)
     draw = ImageDraw.Draw(frame)
+    points = []
+    for i in range(46):
+        x = (i * 397 + 60 * numpy.sin(number / 70 + i)) % WIDTH
+        y = (i * 283 - number * (0.6 + i % 5 * 0.3)) % HEIGHT
+        points.append((float(x), float(y)))
+    for i, (x, y) in enumerate(points):
+        for other_x, other_y in points[i + 1:]:
+            if (x - other_x) ** 2 + (y - other_y) ** 2 < 200 ** 2:
+                draw.line((x, y, other_x, other_y), fill="#17305A", width=2)
+        radius = 3 + i % 3 * 2
+        draw.ellipse((x - radius, y - radius, x + radius, y + radius),
+                     fill="#1F6F8B")
+    return frame
+
+
+def draw_subtitle(draw, lines, active):
+    """Caption box with the word being spoken highlighted."""
     top = SUBTITLE_Y - len(lines) * 36
     draw.rounded_rectangle(
         (60, top - 22, 1020, top + len(lines) * 72 + 22), 24, fill="#000000"
     )
+    face, index = font(46), 0
     for i, line in enumerate(lines):
-        draw.text((WIDTH // 2, top + 36 + i * 72), line, font=font(46),
-                  fill="#FFFFFF", anchor="mm")
-    return frame
+        x = (WIDTH - draw.textlength(line, font=face)) / 2
+        y = top + 36 + i * 72
+        for word in line.split():
+            length = draw.textlength(word, font=face)
+            if index == active:
+                draw.rounded_rectangle(
+                    (x - 8, y - 32, x + length + 8, y + 32), 12,
+                    fill="#22D3EE")
+            draw.text((x, y), word, font=face, anchor="lm",
+                      fill=NAVY if index == active else "#FFFFFF")
+            x += length + draw.textlength(" ", font=face)
+            index += 1
+
+
+def word_timeline(text, frames):
+    """For every frame: the caption lines and the active word in them."""
+    chunks = subtitle_chunks(text)
+    words = [(chunk, i, len(word) + 1)
+             for chunk in chunks
+             for i, word in enumerate(" ".join(chunk).split())]
+    total = sum(weight for _, _, weight in words)
+    timeline, spoken = [], 0
+    for chunk, i, weight in words:
+        spoken += weight
+        end = round(frames * spoken / total)
+        timeline += [(chunk, i)] * (end - len(timeline))
+    return timeline
+
+
+def to_frame(region):
+    """Position and size of a card region inside the video frame."""
+    scale = CARD_SIZE[0] / 1080
+    left, top, right, bottom = (round(v * scale) for v in region)
+    return (CARD_AT[0] + left, CARD_AT[1] + top,
+            CARD_AT[0] + right, CARD_AT[1] + bottom)
 
 
 def render_video(data, image_path, output_path):
@@ -118,7 +175,7 @@ def render_video(data, image_path, output_path):
     clips, lengths = [], []
     for _, text in script:
         samples = speak(text)
-        frames = max(FADE + 1, round((len(samples) / RATE + PAUSE) * FPS))
+        frames = max(ENTER + 1, round((len(samples) / RATE + PAUSE) * FPS))
         audio = numpy.zeros(frames * RATE // FPS, dtype=numpy.float32)
         audio[:len(samples)] = samples[:len(audio)]
         clips.append(audio)
@@ -147,30 +204,53 @@ def render_video(data, image_path, output_path):
         ]
         process = subprocess.Popen(command, stdin=subprocess.PIPE)
 
-        revealed = Image.new("RGB", source.size, source.getpixel((5, 5)))
-        canvas = Image.new("RGB", (WIDTH, HEIGHT), NAVY)
-        for (regions, text), frames in zip(script, lengths):
-            for region in regions:
-                revealed.paste(source.crop(region), region[:2])
-            previous, canvas = canvas, canvas.copy()
-            canvas.paste(revealed.resize(CARD_SIZE, Image.LANCZOS), CARD_AT)
+        card = source.resize(CARD_SIZE, Image.LANCZOS)
+        paper = source.getpixel((5, 5))
+        shown = Image.new("RGB", CARD_SIZE, paper)
+        number, total_frames = 0, sum(lengths)
 
-            chunks = subtitle_chunks(text)
-            total = sum(len(" ".join(chunk)) for chunk in chunks)
-            written = spoken = 0
-            for chunk in chunks:
-                spoken += len(" ".join(chunk))
-                end = round(frames * spoken / total)
-                still = with_subtitle(canvas, chunk).tobytes()
-                while written < end:
-                    if written < FADE:
-                        blend = Image.blend(previous, canvas,
-                                            (written + 1) / FADE)
-                        process.stdin.write(
-                            with_subtitle(blend, chunk).tobytes())
-                    else:
-                        process.stdin.write(still)
-                    written += 1
+        for (regions, text), frames in zip(script, lengths):
+            pieces = []
+            for region in regions:
+                x1, y1, x2, y2 = to_frame(region)
+                local = (x1 - CARD_AT[0], y1 - CARD_AT[1],
+                         x2 - CARD_AT[0], y2 - CARD_AT[1])
+                pieces.append((card.crop(local), local))
+            boxes = [to_frame(region) for region in regions]
+            glow = (min(b[0] for b in boxes), min(b[1] for b in boxes),
+                    max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+            for i, (lines, active) in enumerate(word_timeline(text, frames)):
+                frame = background(number)
+                frame.paste(shown, CARD_AT)
+                progress = ease(i / ENTER)
+                for n, (piece, local) in enumerate(pieces):
+                    if i >= ENTER:
+                        break
+                    side = -1 if n % 2 else 1
+                    offset = round((1 - progress) * 420 * side)
+                    mask = Image.new("L", piece.size,
+                                     round(255 * min(i / ENTER * 1.6, 1)))
+                    frame.paste(piece, (CARD_AT[0] + local[0] + offset,
+                                        CARD_AT[1] + local[1]), mask)
+                draw = ImageDraw.Draw(frame)
+                if i >= ENTER:
+                    for piece, local in pieces:
+                        frame.paste(piece, (CARD_AT[0] + local[0],
+                                            CARD_AT[1] + local[1]))
+                    pulse = 4 + round(3 * (1 + numpy.sin((i - ENTER) / 5)))
+                    draw.rounded_rectangle(
+                        (glow[0] + 8, glow[1], glow[2] - 8, glow[3]),
+                        18, outline="#22D3EE", width=pulse)
+                draw_subtitle(draw, lines, active)
+                draw.rectangle(
+                    (0, 0, WIDTH * (number + 1) // total_frames, 12),
+                    fill="#22D3EE")
+                process.stdin.write(frame.tobytes())
+                number += 1
+
+            for piece, local in pieces:
+                shown.paste(piece, local[:2])
 
         process.stdin.close()
         if process.wait() != 0:
