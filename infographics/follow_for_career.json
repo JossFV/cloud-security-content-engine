@@ -1,0 +1,34 @@
+{
+  "layout": "map",
+  "theme": "dark",
+  "category": "FOLLOW US",
+  "title": "BUILDING A CAREER?",
+  "subtitle": "Ideas to study and practice cloud security",
+  "call_to_action": "Follow Cloud Security Daily for more",
+  "rows": [
+    {
+      "icon": "terminal",
+      "name": "Study",
+      "items": [
+        "Core concepts",
+        "AWS and Azure services"
+      ]
+    },
+    {
+      "icon": "gear",
+      "name": "Practice",
+      "items": [
+        "Build a small lab",
+        "Document your work"
+      ]
+    },
+    {
+      "icon": "cloud",
+      "name": "Share",
+      "items": [
+        "Show what you learned",
+        "Ask questions"
+      ]
+    }
+  ]
+}

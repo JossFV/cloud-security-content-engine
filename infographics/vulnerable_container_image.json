@@ -1,0 +1,50 @@
+{
+  "layout": "map",
+  "theme": "dark",
+  "category": "STEP BY STEP",
+  "title": "A RISKY CONTAINER",
+  "subtitle": "How an old image carries flaws into production",
+  "call_to_action": "When did you last rebuild your images?",
+  "rows": [
+    {
+      "icon": "database",
+      "name": "The base",
+      "items": [
+        "Old base image",
+        "Known flaws inside"
+      ]
+    },
+    {
+      "icon": "gear",
+      "name": "The build",
+      "items": [
+        "No image scanning",
+        "Pipeline still passes"
+      ]
+    },
+    {
+      "icon": "cloud",
+      "name": "The deploy",
+      "items": [
+        "Runs as root",
+        "Reachable from internet"
+      ]
+    },
+    {
+      "icon": "bell",
+      "name": "The risk",
+      "items": [
+        "Flaw is exploited",
+        "Workload is compromised"
+      ]
+    },
+    {
+      "icon": "shield",
+      "name": "Defense",
+      "items": [
+        "Scan and rebuild often",
+        "Run as non-root"
+      ]
+    }
+  ]
+}

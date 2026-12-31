@@ -1,0 +1,34 @@
+{
+  "layout": "map",
+  "theme": "dark",
+  "category": "FOLLOW US",
+  "title": "LEARN CLOUD SECURITY",
+  "subtitle": "Short visual lessons you can save and review",
+  "call_to_action": "Follow Cloud Security Daily for more",
+  "rows": [
+    {
+      "icon": "doc",
+      "name": "Cheat sheets",
+      "items": [
+        "Skill maps",
+        "Service comparisons"
+      ]
+    },
+    {
+      "icon": "shield",
+      "name": "Checklists",
+      "items": [
+        "Clear actions",
+        "Risky versus better"
+      ]
+    },
+    {
+      "icon": "eye",
+      "name": "Videos",
+      "items": [
+        "Narrated in English",
+        "With subtitles"
+      ]
+    }
+  ]
+}

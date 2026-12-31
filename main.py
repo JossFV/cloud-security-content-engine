@@ -7,6 +7,7 @@ from content import generate_article, validate_post
 from api_client import get_facebook_page_token
 from history import load_history, save_history, select_unpublished_topic
 from publisher import publish_content
+from campaign import plan_campaign
 from rotation import next_format, prefer_style
 
 page_name = "Cloud Security Daily"
@@ -27,6 +28,21 @@ categories = [
 state_file = "category_state.json"
 
 topics = {
+    "Stories": [
+        "Leaked Access Key",
+        "Public Bucket Exposure",
+        "Phishing To Cloud Access",
+        "Vulnerable Container Image",
+    ],
+    "Explainers": [
+        "Zero Trust Explained",
+        "Shared Responsibility Explained",
+    ],
+    "Promos": [
+        "Follow For Cheat Sheets",
+        "Follow For Beginners",
+        "Follow For Career",
+    ],
     "Cheat Sheets": [
         "AWS Security Skill Map",
         "Cloud Security Services Comparison",
@@ -86,6 +102,42 @@ topics = {
 }
 
 knowledge_base = {
+    "Leaked Access Key": {
+        "description": "How one secret in code becomes an incident.",
+        "importance": "Clear examples make cloud security easier to apply."
+    },
+    "Public Bucket Exposure": {
+        "description": "How a storage setting can expose private data.",
+        "importance": "Clear examples make cloud security easier to apply."
+    },
+    "Phishing To Cloud Access": {
+        "description": "How a phishing message can reach your account.",
+        "importance": "Clear examples make cloud security easier to apply."
+    },
+    "Vulnerable Container Image": {
+        "description": "How an old image carries flaws into production.",
+        "importance": "Clear examples make cloud security easier to apply."
+    },
+    "Zero Trust Explained": {
+        "description": "Never trust by default, always verify.",
+        "importance": "Clear examples make cloud security easier to apply."
+    },
+    "Shared Responsibility Explained": {
+        "description": "The shared responsibility model in simple words.",
+        "importance": "Clear examples make cloud security easier to apply."
+    },
+    "Follow For Cheat Sheets": {
+        "description": "Short visual lessons you can save and review.",
+        "importance": "Clear examples make cloud security easier to apply."
+    },
+    "Follow For Beginners": {
+        "description": "Start with the basics, one post at a time.",
+        "importance": "Clear examples make cloud security easier to apply."
+    },
+    "Follow For Career": {
+        "description": "Ideas to study and practice cloud security.",
+        "importance": "Clear examples make cloud security easier to apply."
+    },
     "AWS Security Skill Map": {
         "description": "Nine AWS security areas, from foundations to automation.",
         "importance": "A clear map makes cloud security easier to learn and apply."
@@ -348,7 +400,9 @@ def run():
 
     history = load_history()
     if not wanted:
-        candidates = prefer_style(candidates, history)
+        candidates = plan_campaign(
+            prefer_style(plan_campaign(candidates, history), history),
+            history)
     selection = select_unpublished_topic(candidates, history)
 
     if selection is None:

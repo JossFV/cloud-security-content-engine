@@ -1,0 +1,48 @@
+{
+  "layout": "map",
+  "theme": "paper",
+  "category": "EXPLAINED",
+  "title": "WHO SECURES WHAT?",
+  "subtitle": "The shared responsibility model in simple words",
+  "call_to_action": "Did this surprise you? Tell us",
+  "rows": [
+    {
+      "icon": "cloud",
+      "name": "Provider",
+      "items": [
+        "Data centers and hardware",
+        "Core infrastructure"
+      ]
+    },
+    {
+      "icon": "user",
+      "name": "You",
+      "items": [
+        "Your data",
+        "Identities and access"
+      ]
+    },
+    {
+      "icon": "gear",
+      "name": "It depends",
+      "items": [
+        "Operating system patches",
+        "Varies by service type"
+      ]
+    },
+    {
+      "icon": "lock",
+      "name": "Risky",
+      "items": [
+        "Assuming the cloud does it all"
+      ]
+    },
+    {
+      "icon": "shield",
+      "name": "Better",
+      "items": [
+        "Read the model for each service"
+      ]
+    }
+  ]
+}

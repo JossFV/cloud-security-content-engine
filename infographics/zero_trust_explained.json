@@ -1,0 +1,48 @@
+{
+  "layout": "map",
+  "theme": "paper",
+  "category": "EXPLAINED",
+  "title": "WHAT IS ZERO TRUST?",
+  "subtitle": "Never trust by default, always verify",
+  "call_to_action": "Which step would you start with?",
+  "rows": [
+    {
+      "icon": "eye",
+      "name": "Meaning",
+      "items": [
+        "Network location is not proof",
+        "Check every request"
+      ]
+    },
+    {
+      "icon": "lock",
+      "name": "Risky",
+      "items": [
+        "Anyone inside is trusted"
+      ]
+    },
+    {
+      "icon": "shield",
+      "name": "Better",
+      "items": [
+        "Verify identity and device"
+      ]
+    },
+    {
+      "icon": "user",
+      "name": "Do this",
+      "items": [
+        "Require MFA",
+        "Limit access"
+      ]
+    },
+    {
+      "icon": "bell",
+      "name": "And this",
+      "items": [
+        "Segment networks",
+        "Log and monitor"
+      ]
+    }
+  ]
+}

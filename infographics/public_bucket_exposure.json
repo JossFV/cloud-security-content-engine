@@ -1,0 +1,50 @@
+{
+  "layout": "map",
+  "theme": "dark",
+  "category": "STEP BY STEP",
+  "title": "AN OPEN BUCKET",
+  "subtitle": "How a storage setting can expose private data",
+  "call_to_action": "Have you checked your buckets this month?",
+  "rows": [
+    {
+      "icon": "database",
+      "name": "The setup",
+      "items": [
+        "Bucket holds private files",
+        "A quick share is needed"
+      ]
+    },
+    {
+      "icon": "gear",
+      "name": "The mistake",
+      "items": [
+        "Public access is enabled",
+        "Nobody reviews it"
+      ]
+    },
+    {
+      "icon": "eye",
+      "name": "Discovery",
+      "items": [
+        "Scanners find open storage",
+        "Files can be downloaded"
+      ]
+    },
+    {
+      "icon": "bell",
+      "name": "Impact",
+      "items": [
+        "Data exposure",
+        "Notification duties"
+      ]
+    },
+    {
+      "icon": "shield",
+      "name": "Defense",
+      "items": [
+        "Block public access",
+        "Alert on policy changes"
+      ]
+    }
+  ]
+}

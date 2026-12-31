@@ -1,0 +1,50 @@
+{
+  "layout": "map",
+  "theme": "dark",
+  "category": "STEP BY STEP",
+  "title": "FROM EMAIL TO CLOUD",
+  "subtitle": "How a phishing message can reach your account",
+  "call_to_action": "Is MFA on for every user you manage?",
+  "rows": [
+    {
+      "icon": "doc",
+      "name": "The bait",
+      "items": [
+        "Fake sign-in message",
+        "Looks urgent"
+      ]
+    },
+    {
+      "icon": "user",
+      "name": "The slip",
+      "items": [
+        "Password is entered",
+        "Session may be stolen"
+      ]
+    },
+    {
+      "icon": "cloud",
+      "name": "Access",
+      "items": [
+        "Attacker signs in",
+        "Explores permissions"
+      ]
+    },
+    {
+      "icon": "bell",
+      "name": "Detection",
+      "items": [
+        "Unfamiliar location",
+        "Risky sign-in alert"
+      ]
+    },
+    {
+      "icon": "lock",
+      "name": "Defense",
+      "items": [
+        "Phishing resistant MFA",
+        "Least privilege"
+      ]
+    }
+  ]
+}

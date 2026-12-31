@@ -1,0 +1,31 @@
+{
+  "layout": "map",
+  "theme": "dark",
+  "category": "FOLLOW US",
+  "title": "NEW TO CLOUD SECURITY?",
+  "subtitle": "Start with the basics, one post at a time",
+  "call_to_action": "Follow Cloud Security Daily for more",
+  "rows": [
+    {
+      "icon": "user",
+      "name": "Identity",
+      "items": [
+        "MFA, roles and policies"
+      ]
+    },
+    {
+      "icon": "lock",
+      "name": "Data",
+      "items": [
+        "Encryption and secrets"
+      ]
+    },
+    {
+      "icon": "bell",
+      "name": "Detection",
+      "items": [
+        "Logs, alerts and response"
+      ]
+    }
+  ]
+}

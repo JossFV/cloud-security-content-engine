@@ -1,0 +1,50 @@
+{
+  "layout": "map",
+  "theme": "dark",
+  "category": "STEP BY STEP",
+  "title": "A KEY GETS LEAKED",
+  "subtitle": "How one secret in code becomes an incident",
+  "call_to_action": "Where do you keep your secrets? Comment below",
+  "rows": [
+    {
+      "icon": "terminal",
+      "name": "The mistake",
+      "items": [
+        "Key hardcoded in code",
+        "Pushed to a repository"
+      ]
+    },
+    {
+      "icon": "eye",
+      "name": "Discovery",
+      "items": [
+        "Bots scan public code",
+        "The key is found fast"
+      ]
+    },
+    {
+      "icon": "cloud",
+      "name": "Abuse",
+      "items": [
+        "Attacker calls cloud APIs",
+        "New resources appear"
+      ]
+    },
+    {
+      "icon": "bell",
+      "name": "Detection",
+      "items": [
+        "Unusual activity alert",
+        "Surprising bill"
+      ]
+    },
+    {
+      "icon": "shield",
+      "name": "Defense",
+      "items": [
+        "Rotate the key at once",
+        "Use roles and secret scanning"
+      ]
+    }
+  ]
+}
